@@ -17,8 +17,34 @@ public class CountingSort extends AbstractSorting<Integer> {
 
 	@Override
 	public void sort(Integer[] array, int leftIndex, int rightIndex) {
-		// TODO Auto-generated method stub
-		throw new UnsupportedOperationException("Not implemented yet!");
-	}
+		if (array == null || array.length < 2) {
+			return;
+		}
+		if (leftIndex < 0 || rightIndex >= array.length || leftIndex >= rightIndex) {
+			return;
+		}
 
+		int max = array[leftIndex];
+		for (int i = leftIndex + 1; i <= rightIndex; i++) {
+			if (array[i] > max) {
+				max = array[i];
+			}
+		}
+
+		int[] count = new int[max + 1];
+
+		for (int i = leftIndex; i <= rightIndex; i++) {
+			count[array[i]]++;
+		}
+		for (int i = 1; i < count.length; i++) {
+			count[i] += count[i - 1];
+		}
+
+		Integer[] aux = new Integer[rightIndex - leftIndex + 1];
+		for (int i = rightIndex; i >= leftIndex; i--) {
+			aux[count[array[i]] - 1] = array[i];
+	}
+		for (int i = 0; i < aux.length; i++) {
+			array[leftIndex + i] = aux[i];
+		}
 }
